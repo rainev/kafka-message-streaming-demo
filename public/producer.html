@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kafka Producer</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" type="text/css" href="producerStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script>
+        var socket = io();
+        function sendMessage() {
+            var title = document.getElementById('title').value;
+            var body = document.getElementById('body').value;
+            socket.emit('new_message', { title: title, body: body });
+        }
+    </script>
+</head>
+<body>
+    <div id="mainDiv">
+        <h1>Producer</h1>
+        <h4>Title</h4>
+        <input type="text" id="title">
+        <h4>Body</h4>
+        <textarea id="body" rows="4"></textarea> 
+        <button onclick="sendMessage()">Send Message</button> 
+    </div>
+</body>
+</html>

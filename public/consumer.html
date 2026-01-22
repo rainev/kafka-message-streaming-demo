@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka Consumer</title>
+    <link rel="stylesheet" type="text/css" href="consumerStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        var socket = io();
+        socket.on('message_received', function(data) {
+            var messages = document.getElementById('messages');
+            var messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+
+            var titleElement = document.createElement('h2');
+            titleElement.textContent = data.title;
+            titleElement.classList.add('message-title');
+
+            var bodyElement = document.createElement('p');
+            bodyElement.textContent = data.body;
+            bodyElement.classList.add('message-body');
+
+            messageElement.appendChild(titleElement);
+            messageElement.appendChild(bodyElement);
+            messages.appendChild(messageElement);
+        });
+    </script>
+</head>
+<body>
+    <h1>Consumer</h1>
+    <div id="messages"></div>
+</body>
+</html>

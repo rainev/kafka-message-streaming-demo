@@ -1,0 +1,43 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+#mainDiv {
+    width: 500px;
+    height: 550px; 
+    margin: 50px auto;
+    padding: 20px; 
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+#mainDiv input[type="text"], #mainDiv button {
+    display: block;        
+    width: 100%;                
+    margin-top: 1px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    padding: 5px;         
+    box-sizing: border-box; 
+}
+
+
+#mainDiv h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#mainDiv h4 {
+    font-weight: 400;
+    margin: 1px 0;
+}
+
+#body {
+    width: 100%;
+    height: 340px;
+    width: 494px;
+}
+
